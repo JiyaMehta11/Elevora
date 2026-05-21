@@ -103,9 +103,8 @@ const SellerDashboard = () => {
                                 onClick={homeHandler}
                                 style={{ color: '#5B4FCF', display: 'flex', alignItems: 'center' }}
                             >
-                                <LocalMallIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1, color: '#5B4FCF' }} />
 
-                                SHOPCART
+                                ELEVORA
                             </NavLogo>
                         </Typography>
 
@@ -135,9 +134,8 @@ const SellerDashboard = () => {
                                 onClick={homeHandler}
                                 style={{ color: '#5B4FCF', display: 'flex', alignItems: 'center' }}
                             >
-                                <LocalMallIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1, color: '#5B4FCF' }} />
 
-                                SHOPCART
+                                ELEVORA
                             </NavLogo>
                         </Typography>
 
