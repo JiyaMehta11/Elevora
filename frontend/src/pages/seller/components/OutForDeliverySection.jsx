@@ -10,7 +10,8 @@ const OutForDeliverySection = () => {
     const navigate = useNavigate()
     const dispatch = useDispatch();
 
-    const { currentUser, specificProductData, responseSpecificProducts } = useSelector(state => state.user);
+    const { currentUser, specificProductData, responseSpecificProducts } =
+        useSelector(state => state.user);
 
     useEffect(() => {
         dispatch(getSpecificProducts(currentUser._id, "getOrderedProductsBySeller"));
@@ -43,14 +44,7 @@ const OutForDeliverySection = () => {
                     }}
                 >
                     View Product
-                </BlueButton >
-                <GreenButton
-                    onClick={() => {
-                        console.log("show")
-                    }}
-                >
-                    Show Customers
-                </GreenButton >
+                </BlueButton>
             </>
         );
     };
@@ -72,11 +66,15 @@ const OutForDeliverySection = () => {
                         Products List:
                     </Typography>
 
-                    <TableTemplate buttonHaver={ProductsButtonHaver} columns={productsColumns} rows={productsRows} />
+                    <TableTemplate
+                        buttonHaver={ProductsButtonHaver}
+                        columns={productsColumns}
+                        rows={productsRows}
+                    />
                 </>
             }
         </>
     )
 }
 
-export default OutForDeliverySection
+export default OutForDeliverySection;

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { getCustomers } from '../../../redux/userHandle';
 import TableTemplate from '../../../components/TableTemplate';
 import { Typography } from '@mui/material';
@@ -8,6 +8,8 @@ import { IndigoButton } from '../../../utils/buttonStyles';
 
 const ShowCustomers = () => {
     const dispatch = useDispatch();
+    const navigate = useNavigate();
+
     const params = useParams();
     const customerID = params.id;
 
@@ -15,12 +17,14 @@ const ShowCustomers = () => {
         dispatch(getCustomers(customerID, "getInterestedCustomers"));
     }, [customerID, dispatch]);
 
-    const { loading, customersList, responseCustomersList } = useSelector(state => state.user);
-    
+    const { loading, customersList, responseCustomersList } = useSelector(
+        state => state.user
+    );
+
     const customersColumns = [
         { id: 'name', label: 'Customer Name', minWidth: 170 },
         { id: 'quantity', label: 'Product Quantity', minWidth: 100 },
-    ]
+    ];
 
     const customersRows = Array.isArray(customersList) && customersList.length > 0
         ? customersList.map((customer) => ({
@@ -30,45 +34,42 @@ const ShowCustomers = () => {
         }))
         : [];
 
+    // 🔥 UPDATED BUTTON
     const CustomersButtonHaver = ({ row }) => {
         return (
             <>
                 <IndigoButton
                     onClick={() => {
-                        console.log(row.name)
+                        navigate("/Seller/dashboard");
                     }}
                 >
-                    View Customer History
-                </IndigoButton >
+                    Go to Dashboard
+                </IndigoButton>
             </>
         );
     };
 
     return (
         <>
-            {loading ?
-                <h1>
-                    Loading...
-                </h1>
-                :
+            {loading ? (
+                <h1>Loading...</h1>
+            ) : responseCustomersList ? (
+                <h1>No Customers Till Now</h1>
+            ) : (
                 <>
-                    {responseCustomersList ?
-                        <h1>
-                            No Customers Till Now
-                        </h1>
-                        :
-                        <>
-                            <Typography variant="h5" gutterBottom>
-                                Customers List:
-                            </Typography>
+                    <Typography variant="h5" gutterBottom>
+                        Customers List:
+                    </Typography>
 
-                            <TableTemplate buttonHaver={CustomersButtonHaver} columns={customersColumns} rows={customersRows} />
-                        </>
-                    }
+                    <TableTemplate
+                        buttonHaver={CustomersButtonHaver}
+                        columns={customersColumns}
+                        rows={customersRows}
+                    />
                 </>
-            }
+            )}
         </>
-    )
-}
+    );
+};
 
-export default ShowCustomers
+export default ShowCustomers;

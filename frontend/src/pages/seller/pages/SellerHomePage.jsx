@@ -66,7 +66,7 @@ const SellerHomePage = () => {
 
   // Low stock check (quantity < 3)
   const lowStockProducts = Array.isArray(sellerProductData)
-    ? sellerProductData.filter((item) => (item.quantity ?? 1) < 3)
+    ? sellerProductData.filter((item) => item.quantity <= 3)
     : [];
   
   const lowStockCount = lowStockProducts.length;
@@ -366,7 +366,7 @@ const SellerHomePage = () => {
                                 </Box>
                               </Box>
                               <Chip
-                                label={`${prod.quantity ?? 1} left`}
+                                label={`${prod.quantity} left`}
                                 size="small"
                                 color="error"
                                 variant="outlined"

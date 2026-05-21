@@ -37,6 +37,8 @@ const ViewProductSeller = () => {
   const [description, setDescription] = useState("");
   const [tagline, setTagline] = useState("");
 
+  const [quantity, setQuantity] = useState("");
+
   const [loader, setLoader] = useState(false);
   const [message, setMessage] = useState("");
   const [showPopup, setShowPopup] = useState(false);
@@ -55,6 +57,7 @@ const ViewProductSeller = () => {
       setCategory(productDetails.category || '');
       setDescription(productDetails.description || "");
       setTagline(productDetails.tagline || "");
+      setQuantity(productDetails.quantity || 0);
     }
     if (productDetails.price) {
       setMrp(productDetails.price.mrp || '');
@@ -75,6 +78,7 @@ const ViewProductSeller = () => {
     category,
     description,
     tagline,
+    quantity: Number(quantity),
   };
 
   const submitHandler = (event) => {
@@ -134,6 +138,13 @@ const ViewProductSeller = () => {
                     <ProductDetails>
                       <p>Category: {productDetails && productDetails.category}</p>
                       <p>Subcategory: {productDetails && productDetails.subcategory}</p>
+
+                      <p>
+                        Stock Available:{" "}
+                        <strong>
+                          {productDetails && productDetails.quantity}
+                        </strong>
+                      </p>
                     </ProductDetails>
                   </ProductInfo>
                 </ProductContainer>
@@ -229,6 +240,17 @@ const ViewProductSeller = () => {
                               label="Discount Percent"
                               value={discountPercent}
                               onChange={(event) => setDiscountPercent(event.target.value)}
+                              required
+                              InputLabelProps={{
+                                shrink: true,
+                              }}
+                            />
+                            <TextField
+                              fullWidth
+                              type="number"
+                              label="Available Stock"
+                              value={quantity}
+                              onChange={(event) => setQuantity(event.target.value)}
                               required
                               InputLabelProps={{
                                 shrink: true,

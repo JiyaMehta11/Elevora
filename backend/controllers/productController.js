@@ -18,6 +18,7 @@ const productCreate = async (req, res) => {
             category: req.body.category,
             description: req.body.description,
             tagline: req.body.tagline,
+            quantity: Number(req.body.quantity),
             seller: req.body.seller,
         });
 

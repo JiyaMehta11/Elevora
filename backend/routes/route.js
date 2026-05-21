@@ -1,5 +1,4 @@
 const router = require('express').Router();
-const authMiddleware = require('../middleware/authMiddleware.js');
 
 const {
     sellerRegister,
@@ -34,9 +33,10 @@ const {
 const {
     newOrder,
     getOrderedProductsByCustomer,
-    getOrderedProductsBySeller
+    getOrderedProductsBySeller,
+    getSellerOrders,
+    updateOrderStatus
 } = require('../controllers/orderController.js');
-
 
 // Seller
 router.post('/SellerRegister', sellerRegister);
@@ -49,6 +49,8 @@ router.get('/getProducts', getProducts);
 router.get('/getProductDetail/:id', getProductDetail);
 router.get('/getInterestedCustomers/:id', getInterestedCustomers);
 router.get('/getAddedToCartProducts/:id', getAddedToCartProducts);
+
+router.get('/getSellerOrders/:id', getSellerOrders);
 
 router.put('/ProductUpdate/:id', updateProduct);
 router.put('/addReview/:id', addReview);
@@ -72,5 +74,6 @@ router.put('/CustomerUpdate/:id', cartUpdate);
 router.post('/newOrder', newOrder);
 router.get('/getOrderedProductsByCustomer/:id', getOrderedProductsByCustomer);
 router.get('/getOrderedProductsBySeller/:id', getOrderedProductsBySeller);
+router.put("/updateOrderStatus", updateOrderStatus);
 
 module.exports = router;

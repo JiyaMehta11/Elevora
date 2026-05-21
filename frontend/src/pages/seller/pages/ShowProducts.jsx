@@ -104,6 +104,11 @@ const ShowProducts = () => {
                           <PriceMrp>{data.price.mrp}</PriceMrp>
                           <PriceCost>₹{data.price.cost}</PriceCost>
                           <PriceDiscount>{data.price.discountPercent}% off</PriceDiscount>
+                          <StockText stock={data.quantity}>
+  {data.quantity === 0
+    ? "Out of Stock"
+    : `Stock Left: ${data.quantity}`}
+</StockText>
                           <ButtonContainer>
                             <DarkRedButton
                               onClick={() => deleteHandler(data._id, "DeleteProduct")}
@@ -115,6 +120,13 @@ const ShowProducts = () => {
                             >
                               View
                             </BasicButton>
+                            <BasicButton
+  onClick={() =>
+    navigate("/Seller/products/product/" + data._id)
+  }
+>
+  Update Stock
+</BasicButton>
                           </ButtonContainer>
                         </ProductContainer>
                       </Grid>
@@ -182,4 +194,13 @@ const PriceDiscount = styled.p`
 
 const ButtonContainer = styled.div`
   margin-top: 16px;
+`;
+
+const StockText = styled.p`
+  margin-top: 6px;
+  text-align: center;
+  font-weight: 700;
+
+  color: ${(props) =>
+    props.stock === 0 ? "#dc2626" : "#15803d"};
 `;

@@ -22,6 +22,9 @@ const AddProduct = () => {
   const [category, setCategory] = useState("");
   const [description, setDescription] = useState("");
   const [tagline, setTagline] = useState("");
+
+  const [quantity, setQuantity] = useState("");
+
 const seller = currentUser?._id
 
   const [loader, setLoader] = useState(false);
@@ -40,7 +43,8 @@ const seller = currentUser?._id
     category,
     description,
     tagline,
-    seller
+quantity: Number(quantity),
+seller
   };
 
   const submitHandler = (event) => {
@@ -152,6 +156,17 @@ setMessage(error || "Something went wrong");      setShowPopup(true);
   label="Discount Percent"
   value={discountPercent}
   onChange={(event) => setDiscountPercent(event.target.value)}
+  required
+  InputLabelProps={{
+    shrink: true,
+  }}
+/>
+<TextField
+  fullWidth
+  type="number"
+  label="Available Stock"
+  value={quantity}
+  onChange={(event) => setQuantity(event.target.value)}
   required
   InputLabelProps={{
     shrink: true,
