@@ -76,19 +76,28 @@ setMessage(error || "Something went wrong");      setShowPopup(true);
           flex: '1 1 auto',
           alignItems: 'center',
           display: 'flex',
-          justifyContent: 'center'
+          justifyContent: 'center',
+          backgroundColor: '#F8FAFC',
+          minHeight: '100%',
+          py: 4
         }}
       >
         <Box
           sx={{
-            maxWidth: 550,
-            px: 3,
-            py: '30px',
-            width: '100%'
+            maxWidth: 600,
+            width: '100%',
+            px: { xs: 3, md: 4 },
+            py: 4,
+            mx: 2,
+            backgroundColor: '#FFFFFF',
+            borderRadius: '16px',
+            border: '1px solid rgba(15, 23, 42, 0.05)',
+            boxShadow: '0 4px 20px rgba(15, 23, 42, 0.03)',
           }}
         >
           <div>
-            <Stack spacing={1} sx={{ mb: 3 }}>
+            <TitleText>Add New Product</TitleText>
+            <Stack spacing={1} sx={{ mb: 4, alignItems: 'center' }}>
               {
                 productImage
                   ? <ProductImage src={productImage} alt="" />
@@ -120,6 +129,7 @@ setMessage(error || "Something went wrong");      setShowPopup(true);
                 <TextField
                   fullWidth
                   multiline
+                  rows={3}
                   label="Description"
                   value={description}
                   onChange={(event) => setDescription(event.target.value)}
@@ -129,49 +139,49 @@ setMessage(error || "Something went wrong");      setShowPopup(true);
                   }}
                 />
                 <TextField
-  fullWidth
-  type="number"
-  label="MRP"
-  value={mrp}
-  onChange={(event) => setMrp(event.target.value)}
-  required
-  InputLabelProps={{
-    shrink: true,
-  }}
-/>
+                  fullWidth
+                  type="number"
+                  label="MRP (₹)"
+                  value={mrp}
+                  onChange={(event) => setMrp(event.target.value)}
+                  required
+                  InputLabelProps={{
+                    shrink: true,
+                  }}
+                />
                 <TextField
-  fullWidth
-  type="number"
-  label="Cost"
-  value={cost}
-  onChange={(event) => setCost(event.target.value)}
-  required
-  InputLabelProps={{
-    shrink: true,
-  }}
-/>
+                  fullWidth
+                  type="number"
+                  label="Cost (₹)"
+                  value={cost}
+                  onChange={(event) => setCost(event.target.value)}
+                  required
+                  InputLabelProps={{
+                    shrink: true,
+                  }}
+                />
                 <TextField
-  fullWidth
-  type="number"
-  label="Discount Percent"
-  value={discountPercent}
-  onChange={(event) => setDiscountPercent(event.target.value)}
-  required
-  InputLabelProps={{
-    shrink: true,
-  }}
-/>
-<TextField
-  fullWidth
-  type="number"
-  label="Available Stock"
-  value={quantity}
-  onChange={(event) => setQuantity(event.target.value)}
-  required
-  InputLabelProps={{
-    shrink: true,
-  }}
-/>
+                  fullWidth
+                  type="number"
+                  label="Discount Percent (%)"
+                  value={discountPercent}
+                  onChange={(event) => setDiscountPercent(event.target.value)}
+                  required
+                  InputLabelProps={{
+                    shrink: true,
+                  }}
+                />
+                <TextField
+                  fullWidth
+                  type="number"
+                  label="Available Stock"
+                  value={quantity}
+                  onChange={(event) => setQuantity(event.target.value)}
+                  required
+                  InputLabelProps={{
+                    shrink: true,
+                  }}
+                />
                 <TextField
                   fullWidth
                   label="Category"
@@ -206,12 +216,12 @@ setMessage(error || "Something went wrong");      setShowPopup(true);
               <BlueButton
                 fullWidth
                 size="large"
-                sx={{ mt: 3 }}
+                sx={{ mt: 4, py: 1.5 }}
                 variant="contained"
                 type="submit"
                 disabled={loader}
               >
-                {loader ? <CircularProgress size={24} color="inherit" /> : "Add"}
+                {loader ? <CircularProgress size={24} color="inherit" /> : "Add Product"}
               </BlueButton>
             </form>
           </div>
@@ -224,8 +234,23 @@ setMessage(error || "Something went wrong");      setShowPopup(true);
 
 export default AddProduct;
 
+const TitleText = styled.h2`
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #0F172A;
+  margin-bottom: 24px;
+  text-align: center;
+`;
+
 const ProductImage = styled.img`
-  width: 200px;
-  height: auto;
-  margin-bottom: 8px;
+  width: 100%;
+  max-width: 220px;
+  height: 180px;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.05);
+  padding: 8px;
+  background-color: #FAFBFC;
 `;

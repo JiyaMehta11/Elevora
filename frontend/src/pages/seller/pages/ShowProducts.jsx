@@ -73,9 +73,9 @@ const ShowProducts = () => {
   return (
     <>
       {loading ?
-        <div>Loading...</div>
+        <LoadingWrapper>Loading...</LoadingWrapper>
         :
-        <>
+        <PageWrapper>
           {
             responseSellerProducts ?
               <Box sx={{ display: 'flex', justifyContent: 'flex-end', marginTop: '16px' }}>
@@ -105,10 +105,10 @@ const ShowProducts = () => {
                           <PriceCost>₹{data.price.cost}</PriceCost>
                           <PriceDiscount>{data.price.discountPercent}% off</PriceDiscount>
                           <StockText stock={data.quantity}>
-  {data.quantity === 0
-    ? "Out of Stock"
-    : `Stock Left: ${data.quantity}`}
-</StockText>
+                            {data.quantity === 0
+                              ? "Out of Stock"
+                              : `Stock: ${data.quantity}`}
+                          </StockText>
                           <ButtonContainer>
                             <DarkRedButton
                               onClick={() => deleteHandler(data._id, "DeleteProduct")}
@@ -118,15 +118,8 @@ const ShowProducts = () => {
                             <BasicButton
                               onClick={() => navigate("/Seller/products/product/" + data._id)}
                             >
-                              View
+                              View & Edit
                             </BasicButton>
-                            <BasicButton
-  onClick={() =>
-    navigate("/Seller/products/product/" + data._id)
-  }
->
-  Update Stock
-</BasicButton>
                           </ButtonContainer>
                         </ProductContainer>
                       </Grid>
@@ -142,7 +135,7 @@ const ShowProducts = () => {
                 }
               </>
           }
-        </>
+        </PageWrapper>
       }
       <AlertDialogSlide dialog={dialog} showDialog={showDialog} setShowDialog={setShowDialog} taskHandler={deleteAllProducts} />
     </>
@@ -151,56 +144,109 @@ const ShowProducts = () => {
 
 export default ShowProducts;
 
+const LoadingWrapper = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  font-family: 'Poppins', sans-serif;
+  color: #64748B;
+`;
+
+const PageWrapper = styled.div`
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+`;
+
 const ProductContainer = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 16px;
+  padding: var(--card-padding);
+  background: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 23, 42, 0.05);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.02);
+  height: 100%;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  &:hover {
+    transform: translateY(-4px);
+    border-color: rgba(91, 79, 207, 0.15);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  }
 `;
 
 const ProductGrid = styled(Grid)`
   display: flex;
-  align-items: center;
+  align-items: stretch;
 `;
 
 const ProductImage = styled.img`
-  width: 200px;
-  height: auto;
-  margin-bottom: 8px;
+  width: 100%;
+  max-width: 200px;
+  height: 180px;
+  object-fit: contain;
+  margin-bottom: 12px;
 `;
 
 const ProductName = styled.p`
-  font-weight: bold;
+  font-weight: 600;
+  font-size: 0.9375rem;
   text-align: center;
+  color: #0F172A;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
 `;
 
 const PriceMrp = styled.p`
   margin-top: 8px;
   text-align: center;
   text-decoration: line-through;
-  color: #525050;
+  color: #94A3B8;
+  font-size: 0.875rem;
 `;
 
 const PriceCost = styled.h3`
-  margin-top: 8px;
+  margin-top: 4px;
   text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0F172A;
 `;
 
 const PriceDiscount = styled.p`
-  margin-top: 8px;
+  margin-top: 4px;
   text-align: center;
-  color: darkgreen;
+  color: #10B981;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
 `;
 
 const ButtonContainer = styled.div`
-  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: auto;
+  padding-top: 16px;
+  width: 100%;
 `;
 
 const StockText = styled.p`
-  margin-top: 6px;
+  margin-top: 8px;
   text-align: center;
-  font-weight: 700;
-
-  color: ${(props) =>
-    props.stock === 0 ? "#dc2626" : "#15803d"};
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
+  color: ${(props) => (props.stock === 0 ? '#EF4444' : '#10B981')};
+  background: ${(props) => (props.stock === 0 ? 'rgba(239, 68, 68, 0.1)' : 'rgba(16, 185, 129, 0.1)')};
 `;

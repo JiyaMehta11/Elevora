@@ -14,9 +14,35 @@ const ShowOrders = () => {
   };
 
   return (
-    <Box sx={{ width: '100%' }}>
-      <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
-        <Tabs value={value} onChange={handleChange} aria-label="basic tabs example">
+    <Box sx={{ width: '100%', px: 3, py: 2 }}>
+      <Box sx={{ borderBottom: 1, borderColor: 'rgba(15, 23, 42, 0.06)' }}>
+        <Tabs 
+          value={value} 
+          onChange={handleChange} 
+          aria-label="basic tabs example"
+          sx={{
+            '& .MuiTabs-indicator': {
+              backgroundColor: '#5B4FCF',
+              height: '3px',
+              borderRadius: '3px',
+            },
+            '& .MuiTab-root': {
+              fontFamily: '"Montserrat", sans-serif',
+              fontWeight: 600,
+              textTransform: 'none',
+              fontSize: '0.9375rem',
+              color: '#64748B',
+              transition: 'color 0.2s ease',
+              '&.Mui-selected': {
+                color: '#5B4FCF',
+              },
+              '&:hover': {
+                color: '#5B4FCF',
+                opacity: 0.85,
+              }
+            }
+          }}
+        >
           <Tab label="Added To Cart" {...a11yProps(0)} />
           <Tab label="Out For Delivery" {...a11yProps(1)} />
           <Tab label="Completed Orders" {...a11yProps(2)} />

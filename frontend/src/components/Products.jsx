@@ -155,11 +155,16 @@ const ProductImage = styled.img`
 `;
 
 const ProductName = styled.p`
+  font-family: 'Montserrat', sans-serif;
   font-weight: 600;
   font-size: 0.9375rem;
   text-align: center;
   color: #0F172A;
   line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
 `;
 
 const PriceMrp = styled.p`
@@ -168,6 +173,7 @@ const PriceMrp = styled.p`
   text-decoration: line-through;
   color: #94A3B8;
   font-size: 0.875rem;
+  font-family: 'Poppins', sans-serif;
 `;
 
 const PriceCost = styled.h3`
@@ -176,6 +182,7 @@ const PriceCost = styled.h3`
   font-size: 1.25rem;
   font-weight: 700;
   color: #0F172A;
+  font-family: 'Poppins', sans-serif;
 `;
 
 const PriceDiscount = styled.p`
@@ -188,6 +195,7 @@ const PriceDiscount = styled.p`
   padding: 4px 10px;
   border-radius: 6px;
   display: inline-block;
+  font-family: 'Poppins', sans-serif;
 `;
 
 const AddToCart = styled.div`

@@ -47,8 +47,21 @@ const SellerDashboard = () => {
         <>
             <Box sx={{ display: 'flex' }}>
                 <CssBaseline />
-                <AppBar open={open} position='absolute' elevation={0}>
-                    <Toolbar sx={{ pr: '24px' }}>
+                <AppBar
+                    open={open}
+                    position='absolute'
+                    elevation={0}
+                    sx={{
+                        backgroundColor: 'rgba(255, 255, 255, 0.75)',
+                        backdropFilter: 'blur(20px)',
+                        borderBottom: '1px solid rgba(15, 23, 42, 0.06)',
+                        color: '#0F172A',
+                        backgroundImage: 'none',
+                        boxShadow: 'none',
+                        height: '64px',
+                    }}
+                >
+                    <Toolbar sx={{ pr: '24px', minHeight: '64px', py: 0.5 }}>
                         <IconButton
                             edge="start"
                             color="inherit"
@@ -73,9 +86,9 @@ const SellerDashboard = () => {
                                 flexGrow: 1,
                                 display: { xs: 'none', md: 'flex' },
                                 fontFamily: '"Montserrat", sans-serif',
-                                fontWeight: 700,
+                                fontWeight: 800,
                                 letterSpacing: '.15rem',
-                                color: 'inherit',
+                                color: '#5B4FCF',
                                 textDecoration: 'none',
                                 cursor: "pointer"
                             }}
@@ -88,8 +101,9 @@ const SellerDashboard = () => {
                                 offset={-70}
                                 duration={500}
                                 onClick={homeHandler}
+                                style={{ color: '#5B4FCF', display: 'flex', alignItems: 'center' }}
                             >
-                                <LocalMallIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} />
+                                <LocalMallIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1, color: '#5B4FCF' }} />
 
                                 SHOPCART
                             </NavLogo>
@@ -105,9 +119,9 @@ const SellerDashboard = () => {
                                 display: { xs: 'flex', md: 'none' },
                                 flexGrow: 1,
                                 fontFamily: '"Montserrat", sans-serif',
-                                fontWeight: 700,
+                                fontWeight: 800,
                                 letterSpacing: '.15rem',
-                                color: 'inherit',
+                                color: '#5B4FCF',
                                 textDecoration: 'none',
                             }}
                         >
@@ -119,8 +133,9 @@ const SellerDashboard = () => {
                                 offset={-70}
                                 duration={500}
                                 onClick={homeHandler}
+                                style={{ color: '#5B4FCF', display: 'flex', alignItems: 'center' }}
                             >
-                                <LocalMallIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} />
+                                <LocalMallIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1, color: '#5B4FCF' }} />
 
                                 SHOPCART
                             </NavLogo>
@@ -177,7 +192,7 @@ export default SellerDashboard
 
 const styles = {
     boxStyled: {
-        backgroundColor: '#F1F5F9',
+        backgroundColor: '#F8FAFC',
         flexGrow: 1,
         height: '100vh',
         overflow: 'auto',

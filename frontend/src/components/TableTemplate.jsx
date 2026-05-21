@@ -71,17 +71,28 @@ export default TableTemplate
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
     [`&.${tableCellClasses.head}`]: {
-        backgroundColor: theme.palette.common.black,
-        color: theme.palette.common.white,
+        backgroundColor: '#F8FAFC',
+        color: '#0F172A',
+        fontWeight: 600,
+        fontFamily: '"Montserrat", sans-serif',
+        borderBottom: '2px solid rgba(15, 23, 42, 0.06)',
     },
     [`&.${tableCellClasses.body}`]: {
         fontSize: 14,
+        fontFamily: '"Poppins", sans-serif',
+        color: '#334155',
+        borderBottom: '1px solid rgba(15, 23, 42, 0.04)',
     },
 }));
 
 const StyledTableRow = styled(TableRow)(({ theme }) => ({
+    backgroundColor: '#FFFFFF',
+    transition: 'background-color 0.2s ease',
+    '&:hover': {
+        backgroundColor: '#FAFBFC !important',
+    },
     '&:nth-of-type(odd)': {
-        backgroundColor: theme.palette.action.hover,
+        backgroundColor: '#FDFDFD',
     },
     // hide last border
     '&:last-child td, &:last-child th': {

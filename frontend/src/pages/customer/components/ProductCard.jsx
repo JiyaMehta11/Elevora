@@ -13,22 +13,32 @@ const ProductCard = ({ product }) => {
 
     return (
         <Card sx={{
-            transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+            borderRadius: '12px',
+            border: '1px solid rgba(15, 23, 42, 0.05)',
+            boxShadow: '0 4px 12px rgba(15, 23, 42, 0.02)',
+            transition: 'transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
             '&:hover': {
                 transform: 'translateY(-4px)',
-                boxShadow: '0 12px 32px rgba(15, 23, 42, 0.12)',
+                borderColor: 'rgba(91, 79, 207, 0.15)',
+                boxShadow: '0 8px 24px rgba(15, 23, 42, 0.05)',
             },
         }}>
-            <Box sx={{ pt: '100%', position: 'relative', bgcolor: '#F8FAFC' }}>
+            <Box sx={{ pt: '100%', position: 'relative', bgcolor: '#FAFBFC' }}>
                 <Box
                     component="img"
                     alt={product.productName}
                     src={product.productImage}
                     sx={{
                         top: 0,
-                        height: 1,
-                        objectFit: 'cover',
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        margin: 'auto',
+                        width: '90%',
+                        height: '90%',
+                        objectFit: 'contain',
                         position: 'absolute',
+                        padding: 1.5,
                     }}
                 />
             </Box>
@@ -36,29 +46,33 @@ const ProductCard = ({ product }) => {
             <Stack spacing={2} sx={{ p: 3, cursor: "pointer" }}>
                 <Link
                     color="inherit"
-                    underline="hover"
-                    variant="subtitle2"
-                    noWrap
+                    underline="none"
                     onClick={() => navigate("/order/view/" + product._id)}
-                    sx={{ fontWeight: 700 }}
+                    sx={{ 
+                        fontWeight: 600,
+                        fontFamily: '"Montserrat", sans-serif',
+                        fontSize: '0.9375rem',
+                        color: '#0F172A',
+                        lineHeight: 1.4,
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textHighlight: 'none',
+                        textDecoration: 'none',
+                        textOverflow: 'ellipsis',
+                        display: 'block',
+                        '&:hover': {
+                            color: '#5B4FCF'
+                        }
+                    }}
                 >
                     {product.productName}
                 </Link>
 
                 <Stack direction="row" alignItems="center" justifyContent="space-between">
-                    <Typography variant="subtitle1">
-                        <Typography
-                            component="span"
-                            variant="body1"
-                            sx={{
-                                color: 'text.disabled',
-                                textDecoration: 'line-through',
-                            }}
-                        >
-                            {product.price && product.price.mrp}
-                        </Typography>
+                    <Typography variant="body2" sx={{ color: '#94A3B8', textDecoration: 'line-through', fontFamily: '"Poppins", sans-serif' }}>
+                        {product.price && product.price.mrp}
                     </Typography>
-                    <Typography variant="subtitle1">
+                    <Typography variant="subtitle1" sx={{ fontWeight: 700, color: '#0F172A', fontFamily: '"Poppins", sans-serif' }}>
                         ₹{product.price && product.price.cost}
                     </Typography>
                 </Stack>
